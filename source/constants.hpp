@@ -1,6 +1,8 @@
 #ifndef CONSTANTS_HPP
 #define CONSTANTS_HPP
 
+#include <SDL3/SDL_pixels.h>
+
 // Window
 constexpr int WINDOW_WIDTH = 800;
 constexpr int WINDOW_HEIGHT = 600;
@@ -31,5 +33,10 @@ constexpr float END_UP_TIME = 0.55f;   // and at the end of the round
 constexpr float START_SPAWN_GAP = 0.9f;
 constexpr float END_SPAWN_GAP = 0.45f;
 constexpr int SPAWN_TRIES = 10;
+constexpr float BONK_TIME = 0.4f;   // time a bonked mole is dazed
+constexpr float FLASH_TIME = 0.1f;  // and how long it flashes red
+constexpr SDL_Color FLASH_TINT = {255, 120, 120, 255};
+constexpr float SWING_TIME = 0.15f;
+constexpr float STAR_TIME = 0.4f;  // time for a star to fade away
 
 #endif
