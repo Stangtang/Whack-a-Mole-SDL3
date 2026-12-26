@@ -23,5 +23,11 @@ bool initSDL(SDLContext& graphics) {
 
     SDL_SetRenderDrawBlendMode(graphics.renderer.get(), SDL_BLENDMODE_BLEND);
 
+    SDL_Surface* icon = IMG_Load("assets/icon.png");
+    if (icon != nullptr) {
+        SDL_SetWindowIcon(graphics.window.get(), icon);
+        SDL_DestroySurface(icon);  // safe to destroy
+    }
+
     return true;
 }
