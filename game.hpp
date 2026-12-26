@@ -26,5 +26,6 @@ struct Textures {
 
 // textures.cpp
 SDL_Texture* loadTexture(SDL_Renderer* renderer, const char* path);
+bool loadTextures(SDL_Renderer* renderer, Textures& t);
 
 #endif

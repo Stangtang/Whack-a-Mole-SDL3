@@ -7,3 +7,25 @@ SDL_Texture* loadTexture(SDL_Renderer* renderer, const char* path) {
     }
     return texture;
 }
+
+bool loadTextures(SDL_Renderer* renderer, Textures& t) {
+    t.grass = loadTexture(renderer, "assets/grass.png");
+    t.holeBack = loadTexture(renderer, "assets/hole_back.png");
+    t.holeFront = loadTexture(renderer, "assets/hole_front.png");
+    t.mole = loadTexture(renderer, "assets/mole.png");
+    t.moleBonked = loadTexture(renderer, "assets/mole_bonked.png");
+    t.mallet = loadTexture(renderer, "assets/mallet.png");
+    t.star = loadTexture(renderer, "assets/star.png");
+    t.title = loadTexture(renderer, "assets/title.png");
+    t.timesUp = loadTexture(renderer, "assets/times_up.png");
+
+    return t.grass &&
+           t.holeBack &&
+           t.holeFront &&
+           t.mole &&
+           t.moleBonked &&
+           t.mallet &&
+           t.star &&
+           t.title &&
+           t.timesUp;
+}
