@@ -26,5 +26,7 @@ struct Textures {
 // textures.cpp
 SDL_Texture* loadTexture(SDL_Renderer* renderer, const char* path);
 bool loadTextures(SDL_Renderer* renderer, Textures& t);
+void destroyTexture(SDL_Texture*& texture);
+void destroyTextures(Textures& t);
 
 #endif

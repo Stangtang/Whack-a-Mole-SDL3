@@ -29,3 +29,22 @@ bool loadTextures(SDL_Renderer* renderer, Textures& t) {
            t.title &&
            t.timesUp;
 }
+
+void destroyTexture(SDL_Texture*& texture) {
+    if (texture != nullptr) {
+        SDL_DestroyTexture(texture);
+        texture = nullptr;
+    }
+}
+
+void destroyTextures(Textures& t) {
+    destroyTexture(t.grass);
+    destroyTexture(t.holeBack);
+    destroyTexture(t.holeFront);
+    destroyTexture(t.mole);
+    destroyTexture(t.moleBonked);
+    destroyTexture(t.mallet);
+    destroyTexture(t.star);
+    destroyTexture(t.title);
+    destroyTexture(t.timesUp);
+}
