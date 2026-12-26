@@ -5,11 +5,21 @@
 #include <SDL3/SDL_render.h>
 #include <SDL3_image/SDL_image.h>
 
+#include <cstdlib>
+#include <memory>
+
 // Constants
 // TODO: rename constants?
 constexpr int WINDOW_W = 800;
 constexpr int WINDOW_H = 600;
 constexpr float MAX_DELTA = 0.1f;  // the longest frame allowed in seconds
+
+using window_ptr = std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)>;
+using renderer_ptr = std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)>;
+struct SDLContext {  // TODO: is this a good name?
+    window_ptr window{nullptr, SDL_DestroyWindow};
+    renderer_ptr renderer{nullptr, SDL_DestroyRenderer};
+};
 
 struct Textures {
     SDL_Texture* grass = nullptr;
@@ -22,6 +32,9 @@ struct Textures {
     SDL_Texture* title = nullptr;
     SDL_Texture* timesUp = nullptr;
 };
+
+// graphics.cpp
+bool initSDL(SDLContext& graphics);
 
 // textures.cpp
 SDL_Texture* loadTexture(SDL_Renderer* renderer, const char* path);

@@ -1,0 +1,27 @@
+#include "game.hpp"
+
+bool initSDL(SDLContext& graphics) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        SDL_Log("SDL_Init failed: %s", SDL_GetError());
+        return false;
+    }
+    std::atexit(SDL_Quit);
+
+    graphics.window.reset(SDL_CreateWindow("Square Shooter", WINDOW_W, WINDOW_H, SDL_WINDOW_HIGH_PIXEL_DENSITY));
+    if (!graphics.window) {
+        SDL_Log("SDL_CreateWindow failed: %s", SDL_GetError());
+        return false;
+    }
+
+    graphics.renderer.reset(SDL_CreateRenderer(graphics.window.get(), nullptr));
+    if (!graphics.renderer) {
+        SDL_Log("SDL_CreateRenderer failed: %s", SDL_GetError());
+        return false;
+    }
+
+    SDL_SetRenderVSync(graphics.renderer.get(), 1);
+
+    SDL_SetRenderDrawBlendMode(graphics.renderer.get(), SDL_BLENDMODE_BLEND);
+
+    return true;
+}
