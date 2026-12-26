@@ -1,7 +1,7 @@
 CC = clang++
 CFLAGS = -std=c++20 -Wall -Wextra -Wpedantic
 LDLIBS = -lSDL3 -lSDL3_image
-SOURCES = *.cpp
+SOURCES = source/*.cpp
 TARGET = Whack-a-Mole
 
 .PHONY: all run clean
