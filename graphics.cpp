@@ -7,7 +7,7 @@ bool initSDL(SDLContext& graphics) {
     }
     std::atexit(SDL_Quit);
 
-    graphics.window.reset(SDL_CreateWindow("Square Shooter", WINDOW_W, WINDOW_H, SDL_WINDOW_HIGH_PIXEL_DENSITY));
+    graphics.window.reset(SDL_CreateWindow("Whack-a-Mole", WINDOW_W, WINDOW_H, SDL_WINDOW_HIGH_PIXEL_DENSITY));
     if (!graphics.window) {
         SDL_Log("SDL_CreateWindow failed: %s", SDL_GetError());
         return false;
