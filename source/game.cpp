@@ -1,5 +1,9 @@
 #include "game.hpp"
 
+#include <SDL3/SDL_stdinc.h>
+
+#include "constants.hpp"
+
 void resetGame(Game& game) {
     for (int i = 0; i < HOLE_COUNT; i++) {
         Hole& hole = game.holes[i];
@@ -10,12 +14,95 @@ void resetGame(Game& game) {
 
         hole.state = MoleState::Hidden;
         hole.shown = 0.0f;
-        hole.timer = 0.0f;
         hole.starTimer = 0.0f;
-        hole.facingLeft = false;  // TODO: may not need this
     }
 
     game.score = 0;
+    game.timeLeft = ROUND_TIME;
+    game.spawnTimer = START_SPAWN_GAP;
     game.swingTimer = 0.0f;
     game.gameOver = false;
+}
+
+static float lerp(const float a, const float b, const float t) {
+    return a + (b - a) * t;
+}
+
+static void spawnMole(Game& game) {
+    for (int triesLeft = SPAWN_TRIES; --triesLeft >= 0;) {
+        Hole& hole = game.holes[SDL_rand(HOLE_COUNT)];
+        if (hole.state != MoleState::Hidden) {
+            continue;
+        }
+
+        hole.state = MoleState::Rising;
+        hole.facingLeft = (SDL_rand(2) == 0);
+        return;
+    }
+}
+
+static void updateHole(Hole& hole, const float dt, const float upTime) {
+    switch (hole.state) {
+        case MoleState::Hidden:
+            break;
+
+        case MoleState::Rising:
+            hole.shown += RISE_SPEED * dt;
+            if (hole.shown >= MOLE_MAX_SHOW) {
+                hole.shown = MOLE_MAX_SHOW;
+                hole.state = MoleState::Up;
+                hole.timer = upTime;
+            }
+            break;
+
+        case MoleState::Up:
+        case MoleState::Bonked:
+            hole.timer -= dt;
+            if (hole.timer <= 0.0f) {
+                hole.state = MoleState::Sinking;
+            }
+            break;
+
+        case MoleState::Sinking:
+            hole.shown -= RISE_SPEED * dt;
+            if (hole.shown <= 0.0f) {
+                hole.shown = 0.0f;
+                hole.state = MoleState::Hidden;
+            }
+            break;
+    }
+
+    if (hole.starTimer > 0.0f) {
+        hole.starTimer -= dt;
+    }
+}
+
+void updateGame(Game& game, const float dt) {
+    if (game.swingTimer > 0.0f) {
+        game.swingTimer -= dt;
+    }
+
+    const float progress = 1.0f - game.timeLeft / ROUND_TIME;
+    float upTime = lerp(START_UP_TIME, END_UP_TIME, progress);
+
+    for (Hole& hole : game.holes) {
+        updateHole(hole, dt, upTime);
+    }
+
+    if (game.gameOver) {
+        return;
+    }
+
+    game.timeLeft -= dt;
+    if (game.timeLeft <= 0.0f) {
+        game.timeLeft = 0.0f;
+        game.gameOver = true;
+        return;
+    }
+
+    game.spawnTimer -= dt;
+    if (game.spawnTimer <= 0.0f) {
+        spawnMole(game);
+        game.spawnTimer = lerp(START_SPAWN_GAP, END_SPAWN_GAP, progress);
+    }
 }

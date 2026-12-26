@@ -71,5 +71,6 @@ void destroyTextures(Textures& t);
 
 // game.cpp
 void resetGame(Game& game);
+void updateGame(Game& game, const float dt);
 
 #endif

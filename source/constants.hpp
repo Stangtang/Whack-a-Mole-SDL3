@@ -6,7 +6,7 @@
 // Window
 constexpr int WINDOW_W = 800;
 constexpr int WINDOW_H = 600;
-constexpr float MAX_DELTA = 0.1f;  // the longest frame allowed in seconds
+constexpr float MAX_DT = 0.1f;  // the longest frame allowed in seconds
 
 // Holes
 constexpr int HOLE_COLS = 3;

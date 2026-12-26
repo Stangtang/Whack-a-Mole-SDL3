@@ -42,8 +42,10 @@ int main(int, char*[]) {
 
     while (processEvents()) {
         const Uint64 now = SDL_GetTicks();
-        const float delta = std::min(MAX_DELTA, (now - lastTime) / 1000.0f);
+        const float dt = std::min(MAX_DT, (now - lastTime) / 1000.0f);
         lastTime = now;
+
+        updateGame(game, dt);
 
         draw(renderer.get(), textures, game);
     }
