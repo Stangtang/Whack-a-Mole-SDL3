@@ -44,6 +44,33 @@ struct Textures {
     SDL_Texture* timesUp = nullptr;
 };
 
+enum class MoleState {
+    Hidden,
+    Rising,
+    Up,
+    Bonked,
+    Sinking
+};
+
+struct Hole {
+    float x;
+    float y;
+    MoleState state;
+    float shown;      // number of pixels of the mole showing
+    float timer;      // seconds left while up or bonked
+    float starTimer;  // seconds left to show star
+    bool facingLeft;
+};
+
+struct Game {
+    Hole holes[HOLE_COUNT];
+    int score;
+    float timeLeft;    // seconds left in the round
+    float spawnTimer;  // seconds until the next mole comes up
+    float swingTimer;  // mallet cooldown
+    bool gameOver;
+};
+
 // graphics.cpp
 bool initSDL(GraphicsContext& graphics);
 void draw(SDL_Renderer* renderer, const Textures& textures);
