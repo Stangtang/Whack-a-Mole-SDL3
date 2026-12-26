@@ -9,7 +9,7 @@ bool initSDL(GraphicsContext& graphics) {
     }
     std::atexit(SDL_Quit);
 
-    graphics.window.reset(SDL_CreateWindow("Whack-a-Mole", WINDOW_W, WINDOW_H, SDL_WINDOW_HIGH_PIXEL_DENSITY));
+    graphics.window.reset(SDL_CreateWindow("Whack-a-Mole", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_HIGH_PIXEL_DENSITY));
     if (!graphics.window) {
         SDL_Log("SDL_CreateWindow failed: %s", SDL_GetError());
         return false;
@@ -37,16 +37,16 @@ bool initSDL(GraphicsContext& graphics) {
 static SDL_FRect moleRect(const Hole& hole) {
     return {hole.x + MOLE_OFFSET_X,
             hole.y + MOLE_BASE_Y - hole.shown,
-            MOLE_W,
+            MOLE_WIDTH,
             hole.shown};
 }
 
 static void drawHole(SDL_Renderer* renderer, const Textures& t, const Hole& hole) {
-    const SDL_FRect holeRect = {hole.x, hole.y, HOLE_W, HOLE_H};
+    const SDL_FRect holeRect = {hole.x, hole.y, HOLE_WIDTH, HOLE_HEIGHT};
     SDL_RenderTexture(renderer, t.holeBack, nullptr, &holeRect);
 
     if (hole.shown > 0.0f) {
-        SDL_FRect source = {0.0f, 0.0f, MOLE_W, hole.shown};
+        SDL_FRect source = {0.0f, 0.0f, MOLE_WIDTH, hole.shown};
         SDL_FRect dest = moleRect(hole);
 
         const bool bonked = hole.state == MoleState::Bonked;
