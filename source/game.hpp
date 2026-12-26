@@ -81,4 +81,7 @@ bool loadTextures(SDL_Renderer* renderer, Textures& t);
 void destroyTexture(SDL_Texture*& texture);
 void destroyTextures(Textures& t);
 
+// game.cpp
+void resetGame(Game& game);
+
 #endif

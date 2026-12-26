@@ -35,6 +35,9 @@ int main(int, char*[]) {
         return EXIT_FAILURE;
     }
 
+    Game game;
+    resetGame(game);
+
     Uint64 lastTime = SDL_GetTicks();  // TODO: rename variable?
 
     while (processEvents()) {
