@@ -1,5 +1,3 @@
-#include <SDL3/SDL_render.h>
-
 #include "game.hpp"
 
 bool initSDL(GraphicsContext& graphics) {

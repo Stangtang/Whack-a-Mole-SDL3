@@ -1,9 +1,5 @@
 #include "game.hpp"
 
-#include <SDL3/SDL_stdinc.h>
-
-#include "constants.hpp"
-
 void resetGame(Game& game) {
     for (int i = 0; i < HOLE_COUNT; i++) {
         Hole& hole = game.holes[i];
