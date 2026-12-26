@@ -34,8 +34,18 @@ bool initSDL(GraphicsContext& graphics) {
     return true;
 }
 
-void draw(SDL_Renderer* renderer, const Textures& textures) {
+static void drawHole(SDL_Renderer* renderer, const Textures& t, const Hole& hole) {
+    const SDL_FRect holeRect = {hole.x, hole.y, HOLE_W, HOLE_H};
+    SDL_RenderTexture(renderer, t.holeBack, nullptr, &holeRect);
+    SDL_RenderTexture(renderer, t.holeFront, nullptr, &holeRect);
+}
+
+void draw(SDL_Renderer* renderer, const Textures& textures, const Game& game) {
     SDL_RenderTextureTiled(renderer, textures.grass, nullptr, 1.0f, nullptr);
+
+    for (const Hole& hole : game.holes) {
+        drawHole(renderer, textures, hole);
+    }
 
     SDL_RenderPresent(renderer);
 }

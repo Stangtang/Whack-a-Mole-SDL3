@@ -45,7 +45,7 @@ int main(int, char*[]) {
         const float delta = std::min(MAX_DELTA, (now - lastTime) / 1000.0f);
         lastTime = now;
 
-        draw(renderer.get(), textures);
+        draw(renderer.get(), textures, game);
     }
 
     return EXIT_SUCCESS;
