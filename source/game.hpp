@@ -17,7 +17,7 @@ constexpr float MAX_DELTA = 0.1f;  // the longest frame allowed in seconds
 
 using window_ptr = std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)>;
 using renderer_ptr = std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)>;
-struct SDLContext {  // TODO: is this a good name?
+struct GraphicsContext {
     window_ptr window{nullptr, SDL_DestroyWindow};
     renderer_ptr renderer{nullptr, SDL_DestroyRenderer};
 };
@@ -35,7 +35,7 @@ struct Textures {
 };
 
 // graphics.cpp
-bool initSDL(SDLContext& graphics);
+bool initSDL(GraphicsContext& graphics);
 
 // textures.cpp
 SDL_Texture* loadTexture(SDL_Renderer* renderer, const char* path);

@@ -22,7 +22,7 @@ bool processEvents() {  // return false if window should close
 }
 
 int main(int, char*[]) {
-    SDLContext graphics;
+    GraphicsContext graphics;
     if (!initSDL(graphics)) {
         return EXIT_FAILURE;
     }
