@@ -28,8 +28,8 @@ constexpr float RISE_SPEED = 520.0f;
 
 // Round and Timing
 constexpr float ROUND_TIME = 60.0f;
-constexpr float START_UP_TIME = 1.2f;  // amount of time moles wait at the beginning of a round
-constexpr float END_UP_TIME = 0.55f;   // and by the end of the round
+constexpr float START_UP_TIME = 1.2f;  // time moles stay up at the start of a round
+constexpr float END_UP_TIME = 0.55f;   // and at the end of the round
 constexpr float START_SPAWN_GAP = 0.9f;
 constexpr float END_SPAWN_GAP = 0.45f;
 constexpr int SPAWN_TRIES = 10;
