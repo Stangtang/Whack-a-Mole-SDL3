@@ -36,6 +36,7 @@ struct Textures {
 
 // graphics.cpp
 bool initSDL(GraphicsContext& graphics);
+void draw(SDL_Renderer* renderer, const Textures& textures);
 
 // textures.cpp
 SDL_Texture* loadTexture(SDL_Renderer* renderer, const char* path);

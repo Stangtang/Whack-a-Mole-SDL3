@@ -42,9 +42,7 @@ int main(int, char*[]) {
         const float delta = std::min(MAX_DELTA, (now - lastTime) / 1000.0f);
         lastTime = now;
 
-        SDL_RenderTextureTiled(renderer.get(), textures.grass, nullptr, 1.0f, nullptr);
-
-        SDL_RenderPresent(renderer.get());
+        draw(renderer.get(), textures);
     }
 
     return EXIT_SUCCESS;

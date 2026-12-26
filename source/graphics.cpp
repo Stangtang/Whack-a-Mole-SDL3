@@ -1,3 +1,5 @@
+#include <SDL3/SDL_render.h>
+
 #include "game.hpp"
 
 bool initSDL(GraphicsContext& graphics) {
@@ -30,4 +32,10 @@ bool initSDL(GraphicsContext& graphics) {
     }
 
     return true;
+}
+
+void draw(SDL_Renderer* renderer, const Textures& textures) {
+    SDL_RenderTextureTiled(renderer, textures.grass, nullptr, 1.0f, nullptr);
+
+    SDL_RenderPresent(renderer);
 }
