@@ -1,3 +1,4 @@
+#include "constants.hpp"
 #include "game.hpp"
 
 bool initSDL(GraphicsContext& graphics) {
@@ -88,6 +89,47 @@ static void drawMallet(SDL_Renderer* renderer, const Textures& t, const float mo
     SDL_RenderTextureRotated(renderer, t.mallet, nullptr, &dest, angle, &MALLET_PIVOT, SDL_FLIP_NONE);
 }
 
+static void drawRect(SDL_Renderer* renderer, const SDL_FRect& rect, const SDL_Color& color) {
+    SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
+    SDL_RenderFillRect(renderer, &rect);
+}
+
+static void drawHud(SDL_Renderer* renderer, const Textures& t, const Game& game) {
+    static constexpr SDL_FRect strip = {0.0f, 0.0f, static_cast<float>(WINDOW_WIDTH), STRIP_HEIGHT};
+    drawRect(renderer, strip, STRIP_COLOR);
+
+    float titleWidth, titleHeight;
+    SDL_GetTextureSize(t.title, &titleWidth, &titleHeight);
+    const SDL_FRect titleRect = {TITLE_X,
+                                 TITLE_Y,
+                                 titleWidth * TITLE_SCALE,
+                                 titleHeight * TITLE_SCALE};
+    SDL_RenderTexture(renderer, t.title, nullptr, &titleRect);
+
+    SDL_SetRenderDrawColor(renderer, FRAME_COLOR.r, FRAME_COLOR.g, FRAME_COLOR.b, FRAME_COLOR.a);
+    SDL_RenderRect(renderer, &TIMER_BAR);
+
+    const float fraction = game.timeLeft / ROUND_TIME;
+    const SDL_FRect fill = {TIMER_BAR.x + BAR_INSET,
+                            TIMER_BAR.y + BAR_INSET,
+                            (TIMER_BAR.w - 2.0f * BAR_INSET) * fraction,
+                            TIMER_BAR.h - 2.0f * BAR_INSET};
+    drawRect(renderer, fill, BAR_COLOR);
+}
+
+static void drawTimesUp(SDL_Renderer* renderer, const Textures& t) {
+    static constexpr SDL_FRect everything = {0.0f, 0.0f, static_cast<float>(WINDOW_WIDTH), static_cast<float>(WINDOW_HEIGHT)};
+    drawRect(renderer, everything, DIM_COLOR);
+
+    float width, height;
+    SDL_GetTextureSize(t.timesUp, &width, &height);
+    const SDL_FRect dest = {(WINDOW_WIDTH - width) / 2.0f,
+                            (WINDOW_HEIGHT - height) / 2.0f,
+                            width,
+                            height};
+    SDL_RenderTexture(renderer, t.timesUp, nullptr, &dest);
+}
+
 void draw(SDL_Renderer* renderer, const Textures& textures, const Game& game) {
     SDL_RenderTextureTiled(renderer, textures.grass, nullptr, 1.0f, nullptr);
 
@@ -99,6 +141,12 @@ void draw(SDL_Renderer* renderer, const Textures& textures, const Game& game) {
     float mouseX, mouseY;
     SDL_GetMouseState(&mouseX, &mouseY);
     drawMallet(renderer, textures, mouseX, mouseY, game.swingTimer);
+
+    drawHud(renderer, textures, game);
+
+    if (game.gameOver) {
+        drawTimesUp(renderer, textures);
+    }
 
     SDL_RenderPresent(renderer);
 }
