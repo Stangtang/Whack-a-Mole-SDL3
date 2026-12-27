@@ -59,12 +59,12 @@ int main(int, char*[]) {
     resetGame(game);
     updateTitle(window.get(), game);
 
-    Uint64 lastTime = SDL_GetTicks();  // TODO: rename variable?
+    Uint64 lastTimePoint = SDL_GetTicks();
 
     while (processEvents(game, window.get())) {
         const Uint64 now = SDL_GetTicks();
-        const float dt = std::min(MAX_DT, (now - lastTime) / 1000.0f);
-        lastTime = now;
+        const float dt = std::min(MAX_DT, (now - lastTimePoint) / 1000.0f);
+        lastTimePoint = now;
 
         if (!updateGame(game, dt)) {
             updateTitle(window.get(), game);
