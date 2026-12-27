@@ -2,20 +2,31 @@
 
 #include "game.hpp"
 
-bool windowShouldClose(const SDL_Event& event) {
+static bool windowShouldClose(const SDL_Event& event) {
     return event.type == SDL_EVENT_QUIT || (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE);
 }
 
-bool processEvents() {  // return false if window should close
+static void updateTitle(SDL_Window* window, const Game& game) {
+    std::string title = "Whack-a-Mole    Score: " + std::to_string(game.score);
+    if (game.gameOver) {
+        title += "    (press R to play again)";
+    }
+
+    SDL_SetWindowTitle(window, title.c_str());
+}
+
+static bool processEvents(Game& game, SDL_Window* window) {  // return false if window should close
     static SDL_Event event;
     while (SDL_PollEvent(&event)) {
         if (windowShouldClose(event)) {
             return false;
         }
 
-        // if (event.type != SDL_EVENT_KEY_DOWN || event.key.repeat) {
-        //     continue;
-        // }
+        if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
+            if (handleClick(game, event.button.x, event.button.y)) {
+                updateTitle(window, game);
+            }
+        }
     }
 
     return true;
@@ -28,6 +39,7 @@ int main(int, char*[]) {
     }
 
     auto& renderer = graphics.renderer;
+    auto& window = graphics.window;
 
     Textures textures;
     if (!loadTextures(renderer.get(), textures)) {
@@ -37,10 +49,11 @@ int main(int, char*[]) {
 
     Game game;
     resetGame(game);
+    updateTitle(window.get(), game);
 
     Uint64 lastTime = SDL_GetTicks();  // TODO: rename variable?
 
-    while (processEvents()) {
+    while (processEvents(game, window.get())) {
         const Uint64 now = SDL_GetTicks();
         const float dt = std::min(MAX_DT, (now - lastTime) / 1000.0f);
         lastTime = now;

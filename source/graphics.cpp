@@ -32,13 +32,6 @@ bool initSDL(GraphicsContext& graphics) {
     return true;
 }
 
-static SDL_FRect moleRect(const Hole& hole) {
-    return {hole.x + MOLE_OFFSET_X,
-            hole.y + MOLE_BASE_Y - hole.shown,
-            MOLE_WIDTH,
-            hole.shown};
-}
-
 static void drawHole(SDL_Renderer* renderer, const Textures& t, const Hole& hole) {
     const SDL_FRect holeRect = {hole.x, hole.y, HOLE_WIDTH, HOLE_HEIGHT};
     SDL_RenderTexture(renderer, t.holeBack, nullptr, &holeRect);
@@ -50,7 +43,17 @@ static void drawHole(SDL_Renderer* renderer, const Textures& t, const Hole& hole
         const bool bonked = hole.state == MoleState::Bonked;
         SDL_Texture* picture = bonked ? t.moleBonked : t.mole;
         SDL_FlipMode flip = hole.facingLeft ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE;
+
+        const bool flashing = bonked && hole.timer > BONK_TIME - FLASH_TIME;
+        if (flashing) {
+            SDL_SetTextureColorMod(picture, FLASH_TINT.r, FLASH_TINT.g, FLASH_TINT.b);
+        }
+
         SDL_RenderTextureRotated(renderer, picture, &source, &dest, 0.0, nullptr, flip);
+
+        if (flashing) {
+            SDL_SetTextureColorMod(picture, 255, 255, 255);  // back to normal
+        }
     }
 
     SDL_RenderTexture(renderer, t.holeFront, nullptr, &holeRect);

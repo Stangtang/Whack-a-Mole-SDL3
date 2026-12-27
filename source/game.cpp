@@ -102,3 +102,33 @@ void updateGame(Game& game, const float dt) {
         game.spawnTimer = lerp(START_SPAWN_GAP, END_SPAWN_GAP, progress);
     }
 }
+
+SDL_FRect moleRect(const Hole& hole) {
+    return {hole.x + MOLE_OFFSET_X,
+            hole.y + MOLE_BASE_Y - hole.shown,
+            MOLE_WIDTH,
+            hole.shown};
+}
+
+static bool whack(Game& game, const SDL_FPoint mousePos) {  // return true if a mole got whacked, false otherwise
+    for (Hole& hole : game.holes) {
+        const bool canHit = hole.state == MoleState::Rising || hole.state == MoleState::Up;
+        SDL_FRect rect = moleRect(hole);
+
+        if (canHit && SDL_PointInRectFloat(&mousePos, &rect)) {
+            hole.state = MoleState::Bonked;
+            hole.timer = BONK_TIME;
+            hole.starTimer = STAR_TIME;
+            ++game.score;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool handleClick(Game& game, const float x, const float y) {  // return true if score got updated, false otherwise
+    game.swingTimer = SWING_TIME;
+    const SDL_FPoint mousePos = {x, y};
+    return !game.gameOver && whack(game, mousePos);
+}

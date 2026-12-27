@@ -10,6 +10,7 @@
 #include <algorithm>  // IWYU pragma: keep
 #include <cstdlib>    // IWYU pragma: keep
 #include <memory>
+#include <string>  // IWYU pragma: keep
 
 // Constants
 #include "constants.hpp"
@@ -74,5 +75,7 @@ void destroyTextures(Textures& t);
 // game.cpp
 void resetGame(Game& game);
 void updateGame(Game& game, const float dt);
+SDL_FRect moleRect(const Hole& hole);
+bool handleClick(Game& game, float x, float y);
 
 #endif
