@@ -75,7 +75,7 @@ static void updateHole(Hole& hole, const float dt, const float upTime) {
     }
 }
 
-bool updateGame(Game& game, const float dt) {                // return false if game is over, and true otherwise
+bool updateGame(Game& game, const float dt) { // return false if game is over, and true otherwise
     game.shakeTimer = std::max(0.0f, game.shakeTimer - dt);  // allow bombs to finish shaking after time is up
 
     if (game.gameOver) {
