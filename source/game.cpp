@@ -73,7 +73,7 @@ static void updateHole(Hole& hole, const float dt, const float upTime) {
     }
 }
 
-void updateGame(Game& game, const float dt) {
+bool updateGame(Game& game, const float dt) {  // return false if game is over, and true otherwise
     if (game.swingTimer > 0.0f) {
         game.swingTimer -= dt;
     }
@@ -86,14 +86,14 @@ void updateGame(Game& game, const float dt) {
     }
 
     if (game.gameOver) {
-        return;
+        return false;
     }
 
     game.timeLeft -= dt;
     if (game.timeLeft <= 0.0f) {
         game.timeLeft = 0.0f;
         game.gameOver = true;
-        return;
+        return false;
     }
 
     game.spawnTimer -= dt;
@@ -101,6 +101,8 @@ void updateGame(Game& game, const float dt) {
         spawnMole(game);
         game.spawnTimer = lerp(START_SPAWN_GAP, END_SPAWN_GAP, progress);
     }
+
+    return true;
 }
 
 SDL_FRect moleRect(const Hole& hole) {

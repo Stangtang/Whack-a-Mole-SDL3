@@ -8,6 +8,7 @@ static bool windowShouldClose(const SDL_Event& event) {
 
 static void updateTitle(SDL_Window* window, const Game& game) {
     std::string title = "Whack-a-Mole    Score: " + std::to_string(game.score);
+
     if (game.gameOver) {
         title += "    (press R to play again)";
     }
@@ -24,6 +25,13 @@ static bool processEvents(Game& game, SDL_Window* window) {  // return false if 
 
         if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
             if (handleClick(game, event.button.x, event.button.y)) {
+                updateTitle(window, game);
+            }
+        }
+
+        if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {
+            if (event.key.key == SDLK_R && game.gameOver) {
+                resetGame(game);
                 updateTitle(window, game);
             }
         }
@@ -58,7 +66,9 @@ int main(int, char*[]) {
         const float dt = std::min(MAX_DT, (now - lastTime) / 1000.0f);
         lastTime = now;
 
-        updateGame(game, dt);
+        if (!updateGame(game, dt)) {
+            updateTitle(window.get(), game);
+        }
 
         draw(renderer.get(), textures, game);
     }

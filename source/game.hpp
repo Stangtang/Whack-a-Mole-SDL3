@@ -75,7 +75,7 @@ void destroyTextures(Textures& t);
 
 // game.cpp
 void resetGame(Game& game);
-void updateGame(Game& game, const float dt);
+bool updateGame(Game& game, const float dt);
 SDL_FRect moleRect(const Hole& hole);
 bool handleClick(Game& game, float x, float y);
 
