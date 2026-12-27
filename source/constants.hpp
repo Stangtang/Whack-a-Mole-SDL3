@@ -42,7 +42,7 @@ constexpr float STAR_TIME = 0.4f;  // time for a star to fade away
 
 // Mallet
 constexpr float MALLET_SIZE = 128.0f;
-constexpr SDL_FPoint MALLET_HEAD = {20.0f, 70.0f};
+constexpr SDL_FPoint MALLET_HEAD = {15.0f, 75.0f};
 constexpr SDL_FPoint MALLET_PIVOT = {110.5f, 110.5f};  // end of the handle
 constexpr double SWING_ANGLE = -35.0;
 

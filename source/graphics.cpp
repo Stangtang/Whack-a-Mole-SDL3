@@ -29,7 +29,7 @@ bool initSDL(GraphicsContext& graphics) {
         SDL_DestroySurface(icon);  // safe to destroy
     }
 
-    // SDL_HideCursor();
+    SDL_HideCursor();
 
     return true;
 }
