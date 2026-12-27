@@ -62,6 +62,6 @@ constexpr float BAR_INSET = 4.0f;  // the gap inside the bar's frame
 constexpr SDL_Color STRIP_COLOR = {20, 50, 20, 110};     // transparent green
 constexpr SDL_Color FRAME_COLOR = {255, 255, 255, 255};  // white
 constexpr SDL_Color BAR_COLOR = {155, 225, 93, 255};     // bright green
-constexpr SDL_Color DIM_COLOR = {0, 0, 0, 120};          // transparent black
+constexpr SDL_Color DIM_COLOR = {0, 0, 0, 120};
 
 #endif
