@@ -2,6 +2,7 @@
 #define CONSTANTS_HPP
 
 #include <SDL3/SDL_pixels.h>
+#include <SDL3/SDL_rect.h>
 
 // Window
 constexpr int WINDOW_WIDTH = 800;
@@ -38,5 +39,16 @@ constexpr float FLASH_TIME = 0.1f;  // and how long it flashes red
 constexpr SDL_Color FLASH_TINT = {255, 120, 120, 255};
 constexpr float SWING_TIME = 0.15f;
 constexpr float STAR_TIME = 0.4f;  // time for a star to fade away
+
+// Mallet
+constexpr float MALLET_SIZE = 128.0f;
+constexpr SDL_FPoint MALLET_HEAD = {20.0f, 70.0f};
+constexpr SDL_FPoint MALLET_PIVOT = {110.5f, 110.5f};  // end of the handle
+constexpr double SWING_ANGLE = -35.0;
+
+// Star
+constexpr float STAR_SIZE = 96.0f;
+constexpr float STAR_GROWTH = 1.5f;
+constexpr float STAR_Y = -40.0f;  // from top of hole
 
 #endif

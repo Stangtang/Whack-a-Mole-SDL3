@@ -29,6 +29,8 @@ bool initSDL(GraphicsContext& graphics) {
         SDL_DestroySurface(icon);  // safe to destroy
     }
 
+    // SDL_HideCursor();
+
     return true;
 }
 
@@ -59,12 +61,44 @@ static void drawHole(SDL_Renderer* renderer, const Textures& t, const Hole& hole
     SDL_RenderTexture(renderer, t.holeFront, nullptr, &holeRect);
 }
 
+static void drawStar(SDL_Renderer* renderer, const Textures& t, const Hole& hole) {
+    if (hole.starTimer <= 0.0f) {
+        return;
+    }
+
+    const float progress = 1.0f - hole.starTimer / STAR_TIME;
+    const float size = STAR_SIZE * STAR_GROWTH * progress;
+    const float centerX = hole.x + HOLE_WIDTH / 2.0f;
+    const float centerY = hole.y + STAR_Y;
+    const SDL_FRect dest = {centerX - size / 2.0f,
+                            centerY - size / 2.0f,
+                            size, size};
+
+    SDL_SetTextureAlphaMod(t.star, static_cast<Uint8>(255.0f * progress));
+    SDL_RenderTexture(renderer, t.star, nullptr, &dest);
+    SDL_SetTextureAlphaMod(t.star, 255);  // back to normal
+}
+
+static void drawMallet(SDL_Renderer* renderer, const Textures& t, const float mouseX, const float mouseY, const float swingTimer) {
+    const SDL_FRect dest = {mouseX - MALLET_HEAD.x,
+                            mouseY - MALLET_HEAD.y,
+                            MALLET_SIZE, MALLET_SIZE};
+    const double angle = swingTimer > 0.0f ? SWING_ANGLE * (swingTimer / SWING_TIME) : 0.0f;
+
+    SDL_RenderTextureRotated(renderer, t.mallet, nullptr, &dest, angle, &MALLET_PIVOT, SDL_FLIP_NONE);
+}
+
 void draw(SDL_Renderer* renderer, const Textures& textures, const Game& game) {
     SDL_RenderTextureTiled(renderer, textures.grass, nullptr, 1.0f, nullptr);
 
     for (const Hole& hole : game.holes) {
         drawHole(renderer, textures, hole);
+        drawStar(renderer, textures, hole);
     }
+
+    float mouseX, mouseY;
+    SDL_GetMouseState(&mouseX, &mouseY);
+    drawMallet(renderer, textures, mouseX, mouseY, game.swingTimer);
 
     SDL_RenderPresent(renderer);
 }
