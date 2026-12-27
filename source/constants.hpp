@@ -30,7 +30,9 @@ constexpr float RISE_SPEED = 520.0f;
 // Bomb Moles
 constexpr int BOMB_ONE_IN = 5;
 constexpr int BOMB_PENALTY = 5;
-constexpr SDL_Color BOMB_TINT = {160, 30, 30, 255};
+// constexpr SDL_Color BOMB_TINT = {75, 8, 4, 255};
+constexpr SDL_Color BOMB_TINT = {110, 25, 5, 255};
+// constexpr SDL_Color BOMB_TINT = {165, 45, 5, 255};
 constexpr float SHAKE_TIME = 0.25f;
 constexpr int SHAKE_PIXELS = 30;  // maximum in each direction
 
