@@ -27,6 +27,13 @@ constexpr float MOLE_BASE_Y = 70.0f;
 constexpr float MOLE_MAX_SHOW = 130.0f;
 constexpr float RISE_SPEED = 520.0f;
 
+// Bomb Moles
+constexpr int BOMB_ONE_IN = 5;
+constexpr int BOMB_PENALTY = 5;
+constexpr SDL_Color BOMB_TINT = {160, 30, 30, 255};
+constexpr float SHAKE_TIME = 0.25f;
+constexpr int SHAKE_PIXELS = 30;  // maximum in each direction
+
 // Round and Timing
 constexpr float ROUND_TIME = 60.0f;
 constexpr float START_UP_TIME = 1.2f;  // time moles stay up at the start of a round

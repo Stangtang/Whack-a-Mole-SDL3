@@ -52,6 +52,7 @@ struct Hole {
     float timer;      // seconds left while up or bonked
     float starTimer;  // seconds left to show star
     bool facingLeft;
+    bool isBomb;
 };
 
 struct Game {
@@ -60,6 +61,7 @@ struct Game {
     float timeLeft;    // seconds left in the round
     float spawnTimer;  // seconds until the next mole comes up
     float swingTimer;  // mallet cooldown
+    float shakeTimer;  // seconds left to shake the screen
     bool gameOver;
 };
 

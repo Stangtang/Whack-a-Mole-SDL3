@@ -17,6 +17,7 @@ void resetGame(Game& game) {
     game.timeLeft = ROUND_TIME;
     game.spawnTimer = START_SPAWN_GAP;
     game.swingTimer = 0.0f;
+    game.shakeTimer = 0.0f;
     game.gameOver = false;
 }
 
@@ -33,6 +34,7 @@ static void spawnMole(Game& game) {
 
         hole.state = MoleState::Rising;
         hole.facingLeft = (SDL_rand(2) == 0);
+        hole.isBomb = (SDL_rand(BOMB_ONE_IN) == 0);
         return;
     }
 }
@@ -73,7 +75,9 @@ static void updateHole(Hole& hole, const float dt, const float upTime) {
     }
 }
 
-bool updateGame(Game& game, const float dt) {  // return false if game is over, and true otherwise
+bool updateGame(Game& game, const float dt) {                // return false if game is over, and true otherwise
+    game.shakeTimer = std::max(0.0f, game.shakeTimer - dt);  // allow bombs to finish shaking after time is up
+
     if (game.gameOver) {
         return false;
     }
@@ -121,7 +125,13 @@ static bool whack(Game& game, const SDL_FPoint mousePos) {  // return true if a 
             hole.state = MoleState::Bonked;
             hole.timer = BONK_TIME;
             hole.starTimer = STAR_TIME;
-            ++game.score;
+
+            if (hole.isBomb) {
+                game.score -= BOMB_PENALTY;
+                game.shakeTimer = SHAKE_TIME;
+            } else {
+                ++game.score;
+            }
             return true;
         }
     }

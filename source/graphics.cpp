@@ -48,13 +48,15 @@ static void drawHole(SDL_Renderer* renderer, const Textures& t, const Hole& hole
         SDL_FlipMode flip = hole.facingLeft ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE;
 
         const bool flashing = bonked && hole.timer > BONK_TIME - FLASH_TIME;
-        if (flashing) {
+        if (hole.isBomb) {
+            SDL_SetTextureColorMod(picture, BOMB_TINT.r, BOMB_TINT.g, BOMB_TINT.b);
+        } else if (flashing) {
             SDL_SetTextureColorMod(picture, FLASH_TINT.r, FLASH_TINT.g, FLASH_TINT.b);
         }
 
         SDL_RenderTextureRotated(renderer, picture, &source, &dest, 0.0, nullptr, flip);
 
-        if (flashing) {
+        if (hole.isBomb || flashing) {
             SDL_SetTextureColorMod(picture, 255, 255, 255);  // back to normal
         }
     }
@@ -94,58 +96,77 @@ static void drawRect(SDL_Renderer* renderer, const SDL_FRect& rect, const SDL_Co
     SDL_RenderFillRect(renderer, &rect);
 }
 
-static void drawHud(SDL_Renderer* renderer, const Textures& t, const Game& game) {
-    static constexpr SDL_FRect strip = {0.0f, 0.0f, static_cast<float>(WINDOW_WIDTH), STRIP_HEIGHT};
+static void drawHud(SDL_Renderer* renderer, const Textures& t, const Game& game, const SDL_FPoint& shake) {
+    const SDL_FRect strip = {shake.x, shake.y, static_cast<float>(WINDOW_WIDTH), STRIP_HEIGHT};
     drawRect(renderer, strip, STRIP_COLOR);
 
     float titleWidth, titleHeight;
     SDL_GetTextureSize(t.title, &titleWidth, &titleHeight);
-    const SDL_FRect titleRect = {TITLE_X,
-                                 TITLE_Y,
+    const SDL_FRect titleRect = {TITLE_X + shake.x,
+                                 TITLE_Y + shake.y,
                                  titleWidth * TITLE_SCALE,
                                  titleHeight * TITLE_SCALE};
     SDL_RenderTexture(renderer, t.title, nullptr, &titleRect);
 
+    SDL_FRect bar = TIMER_BAR;
+    bar.x += shake.x;
+    bar.y += shake.y;
     SDL_SetRenderDrawColor(renderer, FRAME_COLOR.r, FRAME_COLOR.g, FRAME_COLOR.b, FRAME_COLOR.a);
-    SDL_RenderRect(renderer, &TIMER_BAR);
+    SDL_RenderRect(renderer, &bar);
 
     const float fraction = game.timeLeft / ROUND_TIME;
-    const SDL_FRect fill = {TIMER_BAR.x + BAR_INSET,
-                            TIMER_BAR.y + BAR_INSET,
-                            (TIMER_BAR.w - 2.0f * BAR_INSET) * fraction,
-                            TIMER_BAR.h - 2.0f * BAR_INSET};
+    const SDL_FRect fill = {bar.x + BAR_INSET,
+                            bar.y + BAR_INSET,
+                            (bar.w - 2.0f * BAR_INSET) * fraction,
+                            bar.h - 2.0f * BAR_INSET};
     drawRect(renderer, fill, BAR_COLOR);
 }
 
-static void drawTimesUp(SDL_Renderer* renderer, const Textures& t) {
-    static constexpr SDL_FRect everything = {0.0f, 0.0f, static_cast<float>(WINDOW_WIDTH), static_cast<float>(WINDOW_HEIGHT)};
+static void drawTimesUp(SDL_Renderer* renderer, const Textures& t, const SDL_FPoint& shake) {
+    const SDL_FRect everything = {shake.x, shake.y, static_cast<float>(WINDOW_WIDTH), static_cast<float>(WINDOW_HEIGHT)};
     drawRect(renderer, everything, DIM_COLOR);
 
     float width, height;
     SDL_GetTextureSize(t.timesUp, &width, &height);
-    const SDL_FRect dest = {(WINDOW_WIDTH - width) / 2.0f,
-                            (WINDOW_HEIGHT - height) / 2.0f,
+    const SDL_FRect dest = {(WINDOW_WIDTH - width) / 2.0f + shake.x,
+                            (WINDOW_HEIGHT - height) / 2.0f + shake.y,
                             width,
                             height};
     SDL_RenderTexture(renderer, t.timesUp, nullptr, &dest);
 }
 
+static float randomShakeOffset() {
+    const int offset = SDL_rand(2 * SHAKE_PIXELS + 1) - SHAKE_PIXELS;
+    return static_cast<float>(offset);
+}
+
 void draw(SDL_Renderer* renderer, const Textures& textures, const Game& game) {
+    // first layer of grass will cover edges on shake
     SDL_RenderTextureTiled(renderer, textures.grass, nullptr, 1.0f, nullptr);
 
-    for (const Hole& hole : game.holes) {
+    SDL_FPoint shake = {0.0f, 0.0f};
+    if (game.shakeTimer > 0.0f) {
+        shake.x = randomShakeOffset();
+        shake.y = randomShakeOffset();
+        const SDL_FRect grass = {shake.x, shake.y, WINDOW_WIDTH, WINDOW_HEIGHT};
+        SDL_RenderTextureTiled(renderer, textures.grass, nullptr, 1.0f, &grass);
+    }
+
+    for (Hole hole : game.holes) {
+        hole.x += shake.x;
+        hole.y += shake.y;
         drawHole(renderer, textures, hole);
         drawStar(renderer, textures, hole);
     }
 
     float mouseX, mouseY;
     SDL_GetMouseState(&mouseX, &mouseY);
-    drawMallet(renderer, textures, mouseX, mouseY, game.swingTimer);
+    drawMallet(renderer, textures, mouseX + shake.x, mouseY + shake.y, game.swingTimer);
 
-    drawHud(renderer, textures, game);
+    drawHud(renderer, textures, game, shake);
 
     if (game.gameOver) {
-        drawTimesUp(renderer, textures);
+        drawTimesUp(renderer, textures, shake);
     }
 
     SDL_RenderPresent(renderer);
