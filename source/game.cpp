@@ -74,17 +74,6 @@ static void updateHole(Hole& hole, const float dt, const float upTime) {
 }
 
 bool updateGame(Game& game, const float dt) {  // return false if game is over, and true otherwise
-    if (game.swingTimer > 0.0f) {
-        game.swingTimer -= dt;
-    }
-
-    const float progress = 1.0f - game.timeLeft / ROUND_TIME;
-    float upTime = lerp(START_UP_TIME, END_UP_TIME, progress);
-
-    for (Hole& hole : game.holes) {
-        updateHole(hole, dt, upTime);
-    }
-
     if (game.gameOver) {
         return false;
     }
@@ -96,10 +85,21 @@ bool updateGame(Game& game, const float dt) {  // return false if game is over, 
         return false;
     }
 
+    const float progress = 1.0f - game.timeLeft / ROUND_TIME;
+    const float upTime = lerp(START_UP_TIME, END_UP_TIME, progress);
+
+    for (Hole& hole : game.holes) {
+        updateHole(hole, dt, upTime);
+    }
+
     game.spawnTimer -= dt;
     if (game.spawnTimer <= 0.0f) {
         spawnMole(game);
-        game.spawnTimer = lerp(START_SPAWN_GAP, END_SPAWN_GAP, progress);
+        game.spawnTimer += lerp(START_SPAWN_GAP, END_SPAWN_GAP, progress);
+    }
+
+    if (game.swingTimer > 0.0f) {
+        game.swingTimer -= dt;
     }
 
     return true;
