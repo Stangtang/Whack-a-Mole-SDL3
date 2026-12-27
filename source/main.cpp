@@ -73,5 +73,6 @@ int main(int, char*[]) {
         draw(renderer.get(), textures, game);
     }
 
+    destroyTextures(textures);
     return EXIT_SUCCESS;
 }
