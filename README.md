@@ -4,7 +4,9 @@ Simple whack-a-mole game made with C++ and SDL3.
 
 You have 60 seconds to whack as many moles as you can across a 3×3 grid. Watch out for the bomb moles!
 
-I built this game to practice using SDL3 after learning the basics of it, since I made most of my earlier games with raylib.
+I built this game to practice working with SDL3 since I made most of my previous games with raylib.
+
+![Gameplay](.github/preview/gameplay.png)
 
 ## How to play
 
@@ -20,9 +22,13 @@ Moles appear more often and stay up for less time as the round goes on.
 
 ## Build and run
 
-Run `make` from the root to build and launch.
+### Requirements
 
-**SDL3** and **SDL3_image** are needed with the compiler.
+- Make
+- SDL3
+- SDL3_image
+
+Run `make` from the root to build and launch the game.
 
 ## Assets
 
