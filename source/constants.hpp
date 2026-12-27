@@ -53,11 +53,11 @@ constexpr float STAR_Y = -40.0f;  // from top of hole
 
 // HUD
 constexpr float STRIP_HEIGHT = 70.0f;
-constexpr float TITLE_X = 12.0f;  // where the title goes in the strip
+constexpr float TITLE_X = 12.0f;
 constexpr float TITLE_Y = 2.0f;
 constexpr float TITLE_SCALE = 0.4f;
 constexpr SDL_FRect TIMER_BAR = {470.0f, 24.0f, 300.0f, 22.0f};
-constexpr float BAR_INSET = 4.0f;  // the gap inside the bar's frame
+constexpr float BAR_INSET = 4.0f;
 
 constexpr SDL_Color STRIP_COLOR = {20, 50, 20, 110};     // transparent green
 constexpr SDL_Color FRAME_COLOR = {255, 255, 255, 255};  // white
